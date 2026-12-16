@@ -691,7 +691,7 @@ def llms():
 ## Para agentes
 
 - [Catálogo en JSON]({SITE}/catalogo.json)
-- Servidor MCP (solo lectura, sin autenticación): {SITE}/api/mcp · [Server Card]({SITE}/.well-known/mcp/server-card.json)
+- Servidor MCP (solo lectura, sin autenticación): {SITE}/api/mcp/ · [Server Card]({SITE}/.well-known/mcp/server-card.json)
 - Cada página tiene versión Markdown: agregá `index.md` a la URL o pedila con `Accept: text/markdown`.
 
 ## Opcional

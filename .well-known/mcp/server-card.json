@@ -12,10 +12,10 @@
   "iconUrl": "https://www.aprendeia.com.ar/og-image.png",
   "documentationUrl": "https://www.aprendeia.com.ar/llms.txt",
   "websiteUrl": "https://www.aprendeia.com.ar/",
-  "endpoint": "https://www.aprendeia.com.ar/api/mcp",
+  "endpoint": "https://www.aprendeia.com.ar/api/mcp/",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://www.aprendeia.com.ar/api/mcp"
+    "endpoint": "https://www.aprendeia.com.ar/api/mcp/"
   },
   "capabilities": {
     "tools": { "listChanged": false }

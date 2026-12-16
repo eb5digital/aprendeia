@@ -50,7 +50,7 @@ Emiliano Bugliolo es speaker y capacitador en inteligencia artificial aplicada a
 ## Para agentes
 
 - [Catálogo en JSON](https://www.aprendeia.com.ar/catalogo.json)
-- Servidor MCP (solo lectura, sin autenticación): https://www.aprendeia.com.ar/api/mcp · [Server Card](https://www.aprendeia.com.ar/.well-known/mcp/server-card.json)
+- Servidor MCP (solo lectura, sin autenticación): https://www.aprendeia.com.ar/api/mcp/ · [Server Card](https://www.aprendeia.com.ar/.well-known/mcp/server-card.json)
 - Cada página tiene versión Markdown: agregá `index.md` a la URL o pedila con `Accept: text/markdown`.
 
 ## Opcional

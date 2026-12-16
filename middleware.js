@@ -19,8 +19,12 @@ export default async function middleware(request) {
   const mdPath = path + "index.md";
 
   try {
-    const r = await fetch(new URL(mdPath, url.origin), { headers: { accept: "text/markdown" } });
-    if (!r.ok) return; // sin versión Markdown: sirve el HTML normal
+    const h = { accept: "text/markdown" };
+    const cookie = request.headers.get("cookie");
+    if (cookie) h.cookie = cookie; // previews protegidos de Vercel
+    const r = await fetch(new URL(mdPath, url.origin), { headers: h });
+    // Sin versión Markdown (o respuesta inesperada): sirve el HTML normal.
+    if (!r.ok || !/markdown/i.test(r.headers.get("content-type") || "")) return;
     const body = await r.text();
     return new Response(body, {
       status: 200,
