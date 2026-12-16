@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Contenido del sitio Aprendeia. Editá acá y corré: python3 _build/generate.py"""
 
-TODAY = "2026-11-25"
+TODAY = "2026-12-16"
 
 # ---------------------------------------------------------------------------
 # CHARLAS

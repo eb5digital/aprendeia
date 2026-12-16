@@ -40,6 +40,19 @@ Emiliano Bugliolo es speaker y capacitador en inteligencia artificial aplicada a
 - [Cómo elegir una capacitación de IA para tu empresa: 7 criterios](https://www.aprendeia.com.ar/guias/como-elegir-una-capacitacion-de-ia-para-empresas/): Una buena capacitación de IA para empresas habla de procesos de negocio y no solo de herramientas, la dicta alguien con experiencia operando empresas, se adapta al rubro y al nivel del equipo, termina con un entregable concreto y propone métricas para medir el resultado. El formato online en vivo permite sumar a todo el equipo sin costos de traslado.
 - [Qué es GEO y cómo lograr que ChatGPT recomiende tu negocio](https://www.aprendeia.com.ar/guias/que-es-geo-y-como-hacer-que-la-ia-recomiende-tu-negocio/): GEO (Generative Engine Optimization) es el conjunto de prácticas para que un negocio aparezca y sea citado en las respuestas de motores de IA generativa como ChatGPT, Gemini o Perplexity. Se basa en describir el negocio de forma clara y consistente, responder preguntas reales de los clientes y tener presencia en fuentes confiables.
 
+## Sobre, contacto y legal
+
+- [Sobre Aprendeia](https://www.aprendeia.com.ar/sobre/)
+- [Contacto](https://www.aprendeia.com.ar/contacto/): WhatsApp +54 9 11 2553-4340
+- [Términos y condiciones](https://www.aprendeia.com.ar/terminos/)
+- [Política de privacidad](https://www.aprendeia.com.ar/privacidad/)
+
+## Para agentes
+
+- [Catálogo en JSON](https://www.aprendeia.com.ar/catalogo.json)
+- Servidor MCP (solo lectura, sin autenticación): https://www.aprendeia.com.ar/api/mcp · [Server Card](https://www.aprendeia.com.ar/.well-known/mcp/server-card.json)
+- Cada página tiene versión Markdown: agregá `index.md` a la URL o pedila con `Accept: text/markdown`.
+
 ## Opcional
 
 - [Contenido completo en texto plano](https://www.aprendeia.com.ar/llms-full.txt)

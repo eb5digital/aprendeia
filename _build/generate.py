@@ -45,6 +45,7 @@ def head(title, desc, path, nodes, og_type="website"):
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="text/plain" href="{SITE}/llms.txt" title="LLMs.txt">
+<link rel="alternate" type="text/markdown" href="{url}index.md" title="Versión Markdown">
 <meta name="theme-color" content="#07090A">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
@@ -60,6 +61,7 @@ def head(title, desc, path, nodes, og_type="website"):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=2">
+<script defer src="/assets/webmcp.js?v=1"></script>
 {jsonld(nodes)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L7RQEJMF4K"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-L7RQEJMF4K');</script>
@@ -88,6 +90,7 @@ def footer(msg=DEFAULT_MSG):
   <div class="wrap foot">
     <p>© <span id="y">2026</span> Aprendeia · Charlas y capacitaciones online de IA · por <a href="https://www.emibugliolo.com/" target="_blank" rel="noopener">Emiliano Bugliolo</a></p>
     <p><a href="/charlas/">Charlas</a> · <a href="/metodo-onda/">Método ONDA</a> · <a href="/guias/">Guías</a> · <a href="/speaker/">Kit de speaker</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p><a href="/sobre/">Sobre Aprendeia</a> · <a href="/contacto/">Contacto</a> · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></p>
   </div>
 </footer>
 <div class="mbar"><a class="btn" data-cta="mobile-bar" href="{wa(msg)}" target="_blank" rel="noopener">Coordinar una charla →</a></div>
@@ -421,12 +424,218 @@ def speaker_page():
                      "Bio, foto, temas y requisitos técnicos de Emiliano Bugliolo, speaker y capacitador en inteligencia artificial aplicada a PyMEs y empresas familiares.", path, nodes, "profile")
           + header(path) + hero + body + final_cta("Hola Emiliano, quiero invitarte como speaker a un evento.", "¿Organizás un evento para empresarios?") + footer("Hola Emiliano, quiero invitarte como speaker a un evento."))
 
+
+# ---------------------------------------------------------------------------
+# ORGANIZACIÓN (nodo completo, reutilizado en sobre/contacto)
+# ---------------------------------------------------------------------------
+def org_node():
+    return {"@type": ["Organization", "EducationalOrganization"], "@id": ORG, "name": "Aprendeia",
+            "alternateName": ["aprendeia.com.ar", "Aprendé IA"], "url": SITE + "/",
+            "logo": SITE + "/og-image.png", "image": SITE + "/og-image.png",
+            "description": "Aprendeia es la unidad de formación de Emiliano Bugliolo: charlas y capacitaciones online sobre adopción de inteligencia artificial para dueños, directivos y equipos de PyMEs y empresas familiares de habla hispana.",
+            "founder": {"@id": PERSON}, "foundingLocation": {"@type": "Place", "name": "Buenos Aires, Argentina"},
+            "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
+            "telephone": "+54 9 11 2553-4340", "areaServed": ["AR", "UY", "CL", "MX", "CO", "ES"],
+            "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+54 9 11 2553-4340",
+                             "url": f"https://wa.me/{WA}", "availableLanguage": ["es"], "areaServed": "Latinoamérica y España"},
+            "sameAs": ["https://www.emibugliolo.com/", "https://www.youtube.com/@emibugliolo", "https://www.linkedin.com/in/emilianobugliolo/"]}
+
+def simple_page(path, crumb, eyebrow, h1, lead, ptype, title, desc, prose, aside, msg, extra_nodes=()):
+    items = [("Inicio", "/"), (crumb, path)]
+    nodes = [{"@type": ptype, "@id": SITE + path, "url": SITE + path, "name": title, "dateModified": TODAY,
+              "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG}, "inLanguage": "es-AR"},
+             crumbs_schema(items)] + list(extra_nodes)
+    body = f"""<section style="border-bottom:none"><div class="wrap layout">
+<article class="prose">
+{prose}
+</article>
+<aside class="aside">
+{aside}
+</aside>
+</div></section>"""
+    write(path, head(title, desc, path, nodes) + header(path) + page_hero(items, eyebrow, h1, lead) + body + footer(msg))
+
+def about_page():
+    prose = f"""  <div class="answer"><b>en una frase</b>Aprendeia es la unidad de formación de Emiliano Bugliolo: charlas y capacitaciones online sobre adopción de inteligencia artificial para PyMEs y empresas familiares de habla hispana.</div>
+  <h2>Qué es Aprendeia</h2>
+  <p>Aprendeia dicta charlas, capacitaciones in-company y workshops online, en vivo, para dueños, directivos y equipos. El enfoque es de negocio: procesos, tiempo, rentabilidad y orden interno. No se enseña a usar herramientas sueltas, se enseña en qué orden aplicarlas para que la IA genere resultado económico.</p>
+  <h2>Quién está detrás</h2>
+  <p>{e(BIO_MEDIA)}</p>
+  <h2>Cómo trabajamos</h2>
+  <ul>
+    <li>100% online y en vivo: Zoom, Google Meet, Microsoft Teams o la plataforma del evento.</li>
+    <li>Temario adaptado al rubro y al nivel de la audiencia.</li>
+    <li>Contratación por propuesta escrita: temario, formato y honorarios. No publicamos precios.</li>
+    <li>Base metodológica: el <a href="/metodo-onda/">Método ONDA</a> (Observar, Normar, Desarrollar, Autonomizar).</li>
+  </ul>
+  <h2>Aprendeia y emibugliolo.com</h2>
+  <p>Aprendeia es formación: charlas y capacitaciones. La consultoría estratégica e implementación en empresas está en <a href="https://www.emibugliolo.com/" target="_blank" rel="noopener">emibugliolo.com</a>.</p>"""
+    aside = f"""  <div class="box"><h3>Datos</h3><ul class="kv">
+    <li><span>fundador</span><b>Emiliano Bugliolo</b></li>
+    <li><span>base</span><b>Buenos Aires, Argentina</b></li>
+    <li><span>modalidad</span><b>online en vivo</b></li>
+    <li><span>alcance</span><b>Latam y España</b></li>
+    <li><span>idioma</span><b>español</b></li>
+  </ul></div>
+  {cta_box("¿Querés una propuesta?", "Contame público, fecha y objetivo.", DEFAULT_MSG, "sobre-aside")}"""
+    simple_page("/sobre/", "Sobre Aprendeia", "Sobre nosotros", "Sobre Aprendeia.",
+                "Formación en inteligencia artificial para PyMEs, dictada por alguien que opera una empresa familiar desde adentro.",
+                "AboutPage", "Sobre Aprendeia · Quiénes somos · Charlas y capacitaciones de IA",
+                "Qué es Aprendeia, quién está detrás y cómo trabaja: charlas y capacitaciones online de IA para PyMEs y empresas familiares, por Emiliano Bugliolo.",
+                prose, aside, DEFAULT_MSG, [org_node(), {"@type": "Person", "@id": PERSON, "name": "Emiliano Bugliolo", "description": BIO_MEDIA, "image": SITE + "/emiliano-bugliolo.webp", "url": "https://www.emibugliolo.com/"}])
+
+def contact_page():
+    msg = "Hola Emiliano, te escribo desde la página de contacto de Aprendeia."
+    prose = f"""  <div class="answer"><b>respuesta corta</b>La forma de contacto de Aprendeia es WhatsApp: +54 9 11 2553-4340. Te respondemos con una propuesta concreta (temario, formato y honorarios).</div>
+  <h2>WhatsApp</h2>
+  <p><a class="btn" data-cta="contacto" href="{wa(msg)}" target="_blank" rel="noopener">Escribir por WhatsApp {ARROW}</a></p>
+  <p>Número: <b>+54 9 11 2553-4340</b>. Respuesta habitual: dentro de las 24 horas hábiles (lunes a viernes, horario de Argentina, GMT-3).</p>
+  <h2>Qué conviene incluir en el primer mensaje</h2>
+  <ul>
+    <li>Tipo de espacio: charla, capacitación in-company o workshop.</li>
+    <li>Público: quiénes asisten y cuántas personas, aproximadamente.</li>
+    <li>Fecha tentativa y duración disponible.</li>
+    <li>Objetivo: qué tiene que llevarse la audiencia.</li>
+  </ul>
+  <h2>Otros recursos</h2>
+  <ul>
+    <li><a href="/speaker/">Kit de speaker</a>: bios, foto y requisitos técnicos para organizadores.</li>
+    <li><a href="/#hoja-de-ruta">Hoja de Ruta del Método ONDA</a>: dejá tus datos y descargala gratis.</li>
+    <li>Consultoría estratégica: <a href="https://www.emibugliolo.com/" target="_blank" rel="noopener">emibugliolo.com</a>.</li>
+  </ul>"""
+    aside = f"""  <div class="box"><h3>Contacto</h3><ul class="kv">
+    <li><span>whatsapp</span><b><a href="{wa(msg)}" target="_blank" rel="noopener" style="color:var(--acc)">+54 9 11 2553-4340</a></b></li>
+    <li><span>respuesta</span><b>24 h hábiles</b></li>
+    <li><span>zona horaria</span><b>GMT-3</b></li>
+    <li><span>base</span><b>Buenos Aires, AR</b></li>
+  </ul></div>"""
+    simple_page("/contacto/", "Contacto", "Contacto", "Contacto.",
+                "Para coordinar una charla, capacitación o workshop online, escribinos por WhatsApp.",
+                "ContactPage", "Contacto · Aprendeia · Charlas y capacitaciones online de IA",
+                "Cómo contactar a Aprendeia para coordinar charlas y capacitaciones online de IA: WhatsApp +54 9 11 2553-4340.",
+                prose, aside, msg, [org_node()])
+
+def terms_page():
+    prose = f"""  <p class="c-mut">Última actualización: {TODAY}.</p>
+  <h2>1. Quiénes somos</h2>
+  <p>Este sitio (aprendeia.com.ar) pertenece a Aprendeia, unidad de formación de Emiliano Bugliolo, con base en Buenos Aires, Argentina. Contacto: WhatsApp +54 9 11 2553-4340.</p>
+  <h2>2. Uso del sitio</h2>
+  <p>El sitio informa sobre charlas y capacitaciones online. Podés navegarlo, citarlo y compartirlo libremente indicando la fuente. No está permitido usarlo para fines ilícitos, enviar información falsa en los formularios ni intentar afectar su funcionamiento.</p>
+  <h2>3. Contenido y propiedad intelectual</h2>
+  <p>Los textos, el Método ONDA, las guías y los materiales descargables son de autoría de Emiliano Bugliolo. Se permite citarlos con atribución y enlace. No se permite revenderlos ni presentarlos como propios.</p>
+  <h2>4. Contratación de servicios</h2>
+  <p>El sitio no vende en línea ni publica precios. Cada charla o capacitación se contrata mediante una propuesta escrita que detalla temario, formato, fecha, honorarios y condiciones. Esa propuesta, una vez aceptada, es la que rige la relación.</p>
+  <h2>5. Alcance de la información</h2>
+  <p>El contenido es educativo y general. No constituye asesoramiento legal, contable ni financiero, y no garantiza resultados económicos. Cada empresa debe evaluar su situación con los profesionales que correspondan.</p>
+  <h2>6. Enlaces externos</h2>
+  <p>El sitio enlaza a servicios de terceros (WhatsApp, YouTube, LinkedIn, emibugliolo.com). Cada uno tiene sus propios términos.</p>
+  <h2>7. Datos personales</h2>
+  <p>El tratamiento de los datos que dejes en el sitio se explica en la <a href="/privacidad/">Política de privacidad</a>.</p>
+  <h2>8. Cambios y ley aplicable</h2>
+  <p>Estos términos pueden actualizarse; la fecha de arriba indica la última versión. Se rigen por las leyes de la República Argentina.</p>"""
+    aside = cta_box("¿Dudas sobre estos términos?", "Escribinos y te respondemos.", "Hola, tengo una consulta sobre los términos del sitio de Aprendeia.", "terminos-aside")
+    simple_page("/terminos/", "Términos", "Legal", "Términos y condiciones.",
+                "Condiciones de uso del sitio aprendeia.com.ar y de contratación de charlas y capacitaciones.",
+                "WebPage", "Términos y condiciones · Aprendeia", "Términos y condiciones de uso del sitio aprendeia.com.ar y de contratación de charlas y capacitaciones online de Aprendeia.",
+                prose, aside, DEFAULT_MSG)
+
+def privacy_page():
+    prose = f"""  <p class="c-mut">Última actualización: {TODAY}.</p>
+  <h2>1. Responsable</h2>
+  <p>Responsable de los datos: Emiliano Bugliolo (Aprendeia), Buenos Aires, Argentina. Contacto para cualquier consulta o pedido sobre tus datos: WhatsApp +54 9 11 2553-4340.</p>
+  <h2>2. Qué datos recolectamos</h2>
+  <ul>
+    <li><b>Formulario de la Hoja de Ruta:</b> nombre, email y teléfono, más la página de origen y parámetros de campaña (UTM) si los hubiera.</li>
+    <li><b>Analítica:</b> Google Analytics 4 registra datos de navegación agregados (páginas vistas, dispositivo, país aproximado) mediante cookies.</li>
+    <li><b>WhatsApp:</b> si nos escribís, recibimos lo que compartas por ese canal.</li>
+  </ul>
+  <h2>3. Para qué los usamos</h2>
+  <ul>
+    <li>Enviarte el recurso que pediste.</li>
+    <li>Contactarte sobre charlas, capacitaciones y contenidos de Aprendeia.</li>
+    <li>Entender qué contenidos del sitio son útiles y mejorarlos.</li>
+  </ul>
+  <p>No vendemos ni cedemos tus datos a terceros con fines comerciales.</p>
+  <h2>4. Dónde se guardan</h2>
+  <p>Los datos del formulario se almacenan en una base de datos de Supabase con acceso restringido. La analítica la procesa Google. Ambos proveedores pueden alojar datos fuera de Argentina.</p>
+  <h2>5. Cuánto tiempo</h2>
+  <p>Conservamos los datos mientras exista una relación comercial o interés en nuestros contenidos, o hasta que pidas la baja.</p>
+  <h2>6. Tus derechos</h2>
+  <p>Podés pedir acceso, rectificación, actualización o supresión de tus datos en cualquier momento, sin costo, escribiendo por WhatsApp. Conforme a la Ley 25.326 de Protección de Datos Personales, la Agencia de Acceso a la Información Pública es el órgano de control y atiende denuncias y reclamos relacionados con el incumplimiento de las normas de protección de datos.</p>
+  <h2>7. Cambios</h2>
+  <p>Esta política puede actualizarse; la fecha de arriba indica la última versión.</p>"""
+    aside = cta_box("Pedir la baja o tus datos", "Escribinos por WhatsApp y lo resolvemos.", "Hola, quiero hacer una consulta sobre mis datos personales en Aprendeia.", "privacidad-aside")
+    simple_page("/privacidad/", "Privacidad", "Legal", "Política de privacidad.",
+                "Qué datos recolecta aprendeia.com.ar, para qué los usa y cómo ejercer tus derechos.",
+                "WebPage", "Política de privacidad · Aprendeia", "Política de privacidad de aprendeia.com.ar: qué datos se recolectan en el formulario y la analítica, para qué se usan y cómo ejercer tus derechos.",
+                prose, aside, DEFAULT_MSG)
+
+# ---------------------------------------------------------------------------
+# MARKDOWN (una versión .md por página, para agentes) + CATÁLOGO JSON
+# ---------------------------------------------------------------------------
+def html_to_md(doc, url):
+    title = re.search(r"<title>(.*?)</title>", doc, re.S).group(1)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', doc)
+    m = re.search(r"<main[^>]*>(.*)</main>", doc, re.S)
+    h = m.group(1) if m else doc
+    for tag in ("script", "style", "svg", "form", "noscript", "template", "button"):
+        h = re.sub(rf"<{tag}\b.*?</{tag}>", "", h, flags=re.S | re.I)
+    h = re.sub(r'<(div|nav)[^>]*class="[^"]*(crumbs|hp|grid-bg|glow|terminal|term)[^"]*"[^>]*>.*?</\1>', "", h, flags=re.S)
+    h = re.sub(r"<details[^>]*>\s*<summary>(.*?)</summary>", r"\n### \1\n", h, flags=re.S)
+    def link(mm):
+        href, txt = mm.group(1), re.sub(r"<[^>]+>", "", mm.group(2)).strip()
+        if not txt: return ""
+        if href.startswith("/"): href = SITE + href
+        elif href.startswith("#"): href = url + href
+        return f"[{txt}]({href})"
+    h = re.sub(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', link, h, flags=re.S)
+    for n in range(1, 5):
+        h = re.sub(rf"<h{n}[^>]*>(.*?)</h{n}>", lambda mm, n=n: "\n\n" + "#" * n + " " + re.sub(r"<[^>]+>", "", mm.group(1)).strip() + "\n\n", h, flags=re.S)
+    h = re.sub(r"<(b|strong)>(.*?)</\1>", lambda mm: "**" + re.sub(r"<[^>]+>", "", mm.group(2)).strip() + "** ", h, flags=re.S)
+    h = re.sub(r"<li[^>]*>", "\n- ", h)
+    h = re.sub(r"</(p|div|section|ul|ol|blockquote|tr|article|aside|figure)>", "\n\n", h)
+    h = re.sub(r"<br\s*/?>", "\n", h)
+    h = re.sub(r"<[^>]+>", " ", h)
+    h = html.unescape(h)
+    lines = [re.sub(r"[ \t]+", " ", l).strip() for l in h.split("\n")]
+    out = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    head_md = f"---\ntitle: {html.unescape(title)}\nurl: {url}\n" + (f"description: {html.unescape(desc.group(1))}\n" if desc else "") + \
+              f"contacto: https://wa.me/{WA}\n---\n\n"
+    return head_md + out + f"\n\n---\nContacto (WhatsApp): https://wa.me/{WA} · Índice para LLMs: {SITE}/llms.txt\n"
+
+def export_markdown():
+    n = 0
+    for dp, _, files in os.walk(ROOT):
+        rel = os.path.relpath(dp, ROOT)
+        if rel.split(os.sep)[0] in ("_build", ".git", "api", "assets", ".well-known", "node_modules"): continue
+        if "index.html" in files:
+            path = "/" if rel == "." else "/" + rel.replace(os.sep, "/") + "/"
+            doc = open(os.path.join(dp, "index.html"), encoding="utf-8").read()
+            open(os.path.join(dp, "index.md"), "w", encoding="utf-8").write(html_to_md(doc, SITE + path)); n += 1
+    return n
+
+def export_catalog():
+    cat = {"sitio": SITE + "/", "nombre": "Aprendeia", "actualizado": TODAY,
+           "descripcion": "Charlas y capacitaciones online de IA para PyMEs y empresas familiares, por Emiliano Bugliolo.",
+           "contratacion": {"canal": "WhatsApp", "telefono": "+54 9 11 2553-4340", "url": f"https://wa.me/{WA}",
+                            "nota": "No se publican precios. Se envía una propuesta con temario, formato y honorarios."},
+           "formatos": ["Charla online (45–60 min)", "Capacitación in-company online (2–4 sesiones)", "Workshop online Método ONDA para dueños"],
+           "metodo_onda": [{"fase": n, "resumen": sub} for _, n, sub, *_ in ONDA],
+           "charlas": [{"slug": c["slug"], "titulo": c["title"], "resumen": c["short"], "duracion": c["dur"], "nivel": c["nivel"],
+                        "publico": c["publico"], "se_llevan": c["llevan"], "agenda": [f"{t}: {d}" for t, d in c["agenda"]],
+                        "url": f"{SITE}/charlas/{c['slug']}/", "markdown": f"{SITE}/charlas/{c['slug']}/index.md"} for c in CHARLAS],
+           "guias": [{"slug": g["slug"], "titulo": g["title"], "respuesta": g["answer"], "url": f"{SITE}/guias/{g['slug']}/",
+                      "markdown": f"{SITE}/guias/{g['slug']}/index.md"} for g in GUIAS]}
+    js = json.dumps(cat, ensure_ascii=False, indent=1)
+    open(os.path.join(ROOT, "catalogo.json"), "w", encoding="utf-8").write(js)
+    open(os.path.join(ROOT, "api", "_catalogo.json"), "w", encoding="utf-8").write(js)
+
 # ---------------------------------------------------------------------------
 # SITEMAP + LLMS
 # ---------------------------------------------------------------------------
 def sitemap():
-    urls = ["/", "/charlas/", "/metodo-onda/", "/speaker/", "/guias/"] + [f"/charlas/{c['slug']}/" for c in CHARLAS] + [f"/guias/{g['slug']}/" for g in GUIAS]
-    pr = {"/": "1.0", "/charlas/": "0.9", "/metodo-onda/": "0.9", "/speaker/": "0.8", "/guias/": "0.7"}
+    urls = ["/", "/charlas/", "/metodo-onda/", "/speaker/", "/guias/", "/sobre/", "/contacto/", "/terminos/", "/privacidad/"] + [f"/charlas/{c['slug']}/" for c in CHARLAS] + [f"/guias/{g['slug']}/" for g in GUIAS]
+    pr = {"/": "1.0", "/charlas/": "0.9", "/metodo-onda/": "0.9", "/speaker/": "0.8", "/guias/": "0.7", "/sobre/": "0.6", "/contacto/": "0.6", "/terminos/": "0.2", "/privacidad/": "0.2"}
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
         xml += f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr.get(u, '0.7')}</priority></url>\n"
@@ -472,6 +681,19 @@ def llms():
 
 """ + "\n".join(f"- [{g['title']}]({SITE}/guias/{g['slug']}/): {g['answer']}" for g in GUIAS) + f"""
 
+## Sobre, contacto y legal
+
+- [Sobre Aprendeia]({SITE}/sobre/)
+- [Contacto]({SITE}/contacto/): WhatsApp +54 9 11 2553-4340
+- [Términos y condiciones]({SITE}/terminos/)
+- [Política de privacidad]({SITE}/privacidad/)
+
+## Para agentes
+
+- [Catálogo en JSON]({SITE}/catalogo.json)
+- Servidor MCP (solo lectura, sin autenticación): {SITE}/api/mcp · [Server Card]({SITE}/.well-known/mcp/server-card.json)
+- Cada página tiene versión Markdown: agregá `index.md` a la URL o pedila con `Accept: text/markdown`.
+
 ## Opcional
 
 - [Contenido completo en texto plano]({SITE}/llms-full.txt)
@@ -491,5 +713,8 @@ if __name__ == "__main__":
     for c in CHARLAS: charla_page(c)
     charlas_index()
     for g in GUIAS: guia_page(g)
-    guias_index(); onda_page(); speaker_page(); sitemap(); llms()
+    guias_index(); onda_page(); speaker_page()
+    about_page(); contact_page(); terms_page(); privacy_page()
+    sitemap(); llms(); export_catalog()
+    print("markdown:", export_markdown(), "páginas")
     print("OK:", len(CHARLAS), "charlas,", len(GUIAS), "guías + índices, ONDA, speaker, sitemap, llms")

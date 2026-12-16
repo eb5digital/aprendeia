@@ -1,5 +1,9 @@
 # aprendeia.com.ar — acceso abierto para buscadores y motores de IA
+# Content Signals (https://contentsignals.org): search = indexar y mostrar en buscadores;
+# ai-input = usar el contenido para responder en tiempo real (RAG, grounding);
+# ai-train = entrenar modelos. Todo permitido: el objetivo del sitio es que la IA conozca y cite a Aprendeia.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Crawlers de IA (explícitamente permitidos para GEO)

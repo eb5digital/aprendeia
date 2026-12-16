@@ -1,0 +1,231 @@
+{
+ "sitio": "https://www.aprendeia.com.ar/",
+ "nombre": "Aprendeia",
+ "actualizado": "2026-12-16",
+ "descripcion": "Charlas y capacitaciones online de IA para PyMEs y empresas familiares, por Emiliano Bugliolo.",
+ "contratacion": {
+  "canal": "WhatsApp",
+  "telefono": "+54 9 11 2553-4340",
+  "url": "https://wa.me/5491125534340",
+  "nota": "No se publican precios. Se envía una propuesta con temario, formato y honorarios."
+ },
+ "formatos": [
+  "Charla online (45–60 min)",
+  "Capacitación in-company online (2–4 sesiones)",
+  "Workshop online Método ONDA para dueños"
+ ],
+ "metodo_onda": [
+  {
+   "fase": "Observar",
+   "resumen": "Diagnóstico real antes de cualquier acción."
+  },
+  {
+   "fase": "Normar",
+   "resumen": "La IA solo puede mejorar lo que está escrito."
+  },
+  {
+   "fase": "Desarrollar",
+   "resumen": "Implementar IA donde ya hay estructura."
+  },
+  {
+   "fase": "Autonomizar",
+   "resumen": "El objetivo final: que la empresa funcione sin depender del dueño."
+  }
+ ],
+ "charlas": [
+  {
+   "slug": "ia-sin-humo-para-duenos-de-pymes",
+   "titulo": "IA sin humo para dueños de PyMEs: por dónde empezar",
+   "resumen": "Qué puede hacer hoy la IA en una PyME, qué no, y cuál es el primer paso con impacto económico real.",
+   "duracion": "45–60 min",
+   "nivel": "Introductorio",
+   "publico": [
+    "Dueños y socios de PyMEs y empresas familiares",
+    "Gerentes generales y directivos",
+    "Socios de cámaras y asociaciones empresarias"
+   ],
+   "se_llevan": [
+    "Un mapa simple de qué tareas de una PyME ya se pueden asistir con IA y cuáles todavía no.",
+    "Los errores más comunes al empezar y lo que cuestan en tiempo y plata.",
+    "Un criterio para elegir el primer proceso: impacto económico, frecuencia y riesgo.",
+    "Un primer paso para ejecutar la semana siguiente."
+   ],
+   "agenda": [
+    "El ruido: Por qué la mayoría de las PyMEs está mirando la IA al revés.",
+    "Qué hace hoy la IA en una PyME: Atención al cliente, ventas, administración, contenido y análisis: casos concretos.",
+    "Dónde no conviene usarla (todavía): Límites, riesgos y decisiones que no se delegan.",
+    "El primer paso: Cómo elegir un proceso y medir el antes y el después.",
+    "Preguntas: Espacio abierto con la audiencia."
+   ],
+   "url": "https://www.aprendeia.com.ar/charlas/ia-sin-humo-para-duenos-de-pymes/",
+   "markdown": "https://www.aprendeia.com.ar/charlas/ia-sin-humo-para-duenos-de-pymes/index.md"
+  },
+  {
+   "slug": "metodo-onda-adoptar-ia-sin-desordenar-tu-empresa",
+   "titulo": "Método ONDA: adoptar IA sin desordenar tu empresa",
+   "resumen": "Las 4 fases para implementar IA de forma sostenible: Observar, Normar, Desarrollar y Autonomizar.",
+   "duracion": "60 min",
+   "nivel": "Intermedio",
+   "publico": [
+    "Dueños y directivos de PyMEs",
+    "Responsables de operaciones y administración",
+    "Programas de aceleración y formación empresarial"
+   ],
+   "se_llevan": [
+    "Las 4 fases del Método ONDA y el entregable de cada una.",
+    "Un autodiagnóstico para saber en qué fase está su empresa.",
+    "El criterio para elegir el primer piloto de IA.",
+    "Las métricas mínimas para saber si la IA funciona: tiempo, costo y errores."
+   ],
+   "agenda": [
+    "Observar: Diagnóstico real: dónde se pierde tiempo y dónde se improvisa.",
+    "Normar: Por qué la IA solo mejora lo que está escrito.",
+    "Desarrollar: Un proceso, un piloto, una métrica.",
+    "Autonomizar: Que el equipo opere sin depender del dueño.",
+    "Autodiagnóstico y preguntas: Cada asistente identifica en qué fase está."
+   ],
+   "url": "https://www.aprendeia.com.ar/charlas/metodo-onda-adoptar-ia-sin-desordenar-tu-empresa/",
+   "markdown": "https://www.aprendeia.com.ar/charlas/metodo-onda-adoptar-ia-sin-desordenar-tu-empresa/index.md"
+  },
+  {
+   "slug": "procesos-antes-que-herramientas",
+   "titulo": "Procesos antes que herramientas: por qué tu IA no funciona",
+   "resumen": "La IA solo mejora lo que está escrito. Cómo documentar procesos críticos, asignar responsables y recién después automatizar.",
+   "duracion": "45–60 min",
+   "nivel": "Intermedio",
+   "publico": [
+    "Mandos medios y líderes de equipo",
+    "Equipos de administración, operaciones y atención",
+    "Empresas que ya compraron herramientas y no ven resultados"
+   ],
+   "se_llevan": [
+    "Un formato simple para documentar un proceso en una página.",
+    "Cómo detectar tareas repetitivas que son candidatas a IA.",
+    "Cómo asignar responsables y tiempos esperados.",
+    "Cómo usar IA para documentar más rápido: grabar, transcribir y convertir en manual."
+   ],
+   "agenda": [
+    "El síntoma: Herramientas compradas que nadie usa.",
+    "La causa: Procesos que dependen de una sola persona.",
+    "Documentar sin burocracia: El formato de una página y la prueba de \"otra persona lo ejecuta leyendo\".",
+    "IA como asistente de documentación: Grabar, transcribir y convertir en manual.",
+    "Preguntas: Espacio abierto con la audiencia."
+   ],
+   "url": "https://www.aprendeia.com.ar/charlas/procesos-antes-que-herramientas/",
+   "markdown": "https://www.aprendeia.com.ar/charlas/procesos-antes-que-herramientas/index.md"
+  },
+  {
+   "slug": "empresa-familiar-e-ia",
+   "titulo": "Empresa familiar + IA: profesionalizar sin perder la esencia",
+   "resumen": "Roles, decisiones y dependencia del fundador. Cómo usar la IA como palanca de profesionalización en empresas familiares.",
+   "duracion": "60 min",
+   "nivel": "Intermedio",
+   "publico": [
+    "Dueños y socios de empresas familiares",
+    "Segunda y tercera generación en la empresa",
+    "Cámaras, institutos y redes de empresas familiares"
+   ],
+   "se_llevan": [
+    "Un diagnóstico rápido de dependencia del fundador.",
+    "Cómo separar roles familiares de roles operativos.",
+    "Dónde ayuda la IA a profesionalizar: información, reportes, procesos y comunicación interna.",
+    "Cómo involucrar a la siguiente generación sin generar choques."
+   ],
+   "agenda": [
+    "Una historia de más de 70 años: Lo que se aprende operando una empresa familiar desde adentro.",
+    "La trampa del fundador indispensable: Por qué el crecimiento se frena en la misma persona que lo generó.",
+    "Profesionalizar con datos: Reportes, métricas y decisiones que no dependen de una sola persona.",
+    "La IA como puente generacional: Cómo la tecnología puede ordenar la conversación entre generaciones.",
+    "Preguntas: Espacio abierto con la audiencia."
+   ],
+   "url": "https://www.aprendeia.com.ar/charlas/empresa-familiar-e-ia/",
+   "markdown": "https://www.aprendeia.com.ar/charlas/empresa-familiar-e-ia/index.md"
+  },
+  {
+   "slug": "automatizacion-minima-viable",
+   "titulo": "Automatización mínima viable: tu primer proceso con IA",
+   "resumen": "Cómo elegir un único proceso, probar con un piloto chico y medir antes y después en tiempo, costo y errores.",
+   "duracion": "60–90 min",
+   "nivel": "Práctico",
+   "publico": [
+    "Responsables de área",
+    "Equipos de administración, ventas y atención",
+    "Empresas que ya tienen procesos mínimamente documentados"
+   ],
+   "se_llevan": [
+    "Una matriz para priorizar procesos por impacto y facilidad.",
+    "El diseño de un piloto de pocas semanas, con alcance y responsable.",
+    "Cómo medir antes y después: tiempo, costo y errores.",
+    "Ejemplos en vivo de automatizaciones simples con herramientas de uso general."
+   ],
+   "agenda": [
+    "Por qué fallan los proyectos de IA: Ambición sin medición.",
+    "Elegir el proceso: Matriz de impacto vs. facilidad.",
+    "Diseñar el piloto: Alcance, responsable, duración y métrica.",
+    "Demostración en vivo: Una automatización simple, de punta a punta.",
+    "Medir y decidir: Escalar, ajustar o descartar.",
+    "Preguntas: Espacio abierto con la audiencia."
+   ],
+   "url": "https://www.aprendeia.com.ar/charlas/automatizacion-minima-viable/",
+   "markdown": "https://www.aprendeia.com.ar/charlas/automatizacion-minima-viable/index.md"
+  },
+  {
+   "slug": "visibilidad-en-ia-geo-para-pymes",
+   "titulo": "Que la IA te recomiende: visibilidad de tu negocio en ChatGPT y Google",
+   "resumen": "Cómo cambian las búsquedas con la IA generativa y qué hacer para que tu empresa aparezca cuando un cliente le pregunta a una IA.",
+   "duracion": "45–60 min",
+   "nivel": "Introductorio",
+   "publico": [
+    "Dueños de PyMEs y profesionales independientes",
+    "Equipos de marketing y comunicación",
+    "Cámaras y asociaciones de comercio"
+   ],
+   "se_llevan": [
+    "Qué es GEO y en qué se diferencia del SEO tradicional.",
+    "Cómo \"lee\" una IA un negocio: entidades, consistencia y fuentes.",
+    "Un checklist de 10 puntos para mejorar la visibilidad de un sitio.",
+    "Cómo medir si la IA te menciona."
+   ],
+   "agenda": [
+    "Cómo busca hoy un cliente: De la lista de links a la respuesta directa.",
+    "Qué es GEO: Definición, diferencias y similitudes con el SEO.",
+    "Cómo arma una respuesta una IA: Entidades, fuentes y consistencia.",
+    "Checklist para PyMEs: Sitio, perfiles, reseñas y contenido que responde preguntas.",
+    "Medición: Cómo saber si te mencionan.",
+    "Preguntas: Espacio abierto con la audiencia."
+   ],
+   "url": "https://www.aprendeia.com.ar/charlas/visibilidad-en-ia-geo-para-pymes/",
+   "markdown": "https://www.aprendeia.com.ar/charlas/visibilidad-en-ia-geo-para-pymes/index.md"
+  }
+ ],
+ "guias": [
+  {
+   "slug": "como-implementar-ia-en-una-pyme",
+   "titulo": "Cómo implementar inteligencia artificial en una PyME: guía en 4 fases",
+   "respuesta": "Para implementar inteligencia artificial en una PyME conviene seguir un orden: primero diagnosticar dónde se pierde tiempo (Observar), después documentar esos procesos (Normar), luego probar IA en un único proceso con un piloto medido (Desarrollar) y, por último, capacitar al equipo para que lo opere sin depender del dueño (Autonomizar). Ese orden es el Método ONDA.",
+   "url": "https://www.aprendeia.com.ar/guias/como-implementar-ia-en-una-pyme/",
+   "markdown": "https://www.aprendeia.com.ar/guias/como-implementar-ia-en-una-pyme/index.md"
+  },
+  {
+   "slug": "ia-en-empresas-familiares",
+   "titulo": "IA en empresas familiares: cómo profesionalizar sin perder la esencia",
+   "respuesta": "En una empresa familiar, la IA sirve sobre todo para profesionalizar: ordenar la información, generar reportes que no dependan de una persona, documentar procesos y reducir la dependencia del fundador. Funciona cuando primero se aclaran roles y procesos; si se implementa sobre el desorden, lo amplifica.",
+   "url": "https://www.aprendeia.com.ar/guias/ia-en-empresas-familiares/",
+   "markdown": "https://www.aprendeia.com.ar/guias/ia-en-empresas-familiares/index.md"
+  },
+  {
+   "slug": "como-elegir-una-capacitacion-de-ia-para-empresas",
+   "titulo": "Cómo elegir una capacitación de IA para tu empresa: 7 criterios",
+   "respuesta": "Una buena capacitación de IA para empresas habla de procesos de negocio y no solo de herramientas, la dicta alguien con experiencia operando empresas, se adapta al rubro y al nivel del equipo, termina con un entregable concreto y propone métricas para medir el resultado. El formato online en vivo permite sumar a todo el equipo sin costos de traslado.",
+   "url": "https://www.aprendeia.com.ar/guias/como-elegir-una-capacitacion-de-ia-para-empresas/",
+   "markdown": "https://www.aprendeia.com.ar/guias/como-elegir-una-capacitacion-de-ia-para-empresas/index.md"
+  },
+  {
+   "slug": "que-es-geo-y-como-hacer-que-la-ia-recomiende-tu-negocio",
+   "titulo": "Qué es GEO y cómo lograr que ChatGPT recomiende tu negocio",
+   "respuesta": "GEO (Generative Engine Optimization) es el conjunto de prácticas para que un negocio aparezca y sea citado en las respuestas de motores de IA generativa como ChatGPT, Gemini o Perplexity. Se basa en describir el negocio de forma clara y consistente, responder preguntas reales de los clientes y tener presencia en fuentes confiables.",
+   "url": "https://www.aprendeia.com.ar/guias/que-es-geo-y-como-hacer-que-la-ia-recomiende-tu-negocio/",
+   "markdown": "https://www.aprendeia.com.ar/guias/que-es-geo-y-como-hacer-que-la-ia-recomiende-tu-negocio/index.md"
+  }
+ ]
+}

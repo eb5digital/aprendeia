@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "aprendeia",
+  "serverInfo": {
+    "name": "aprendeia",
+    "title": "Aprendeia · Charlas y capacitaciones online de IA",
+    "version": "1.0.0"
+  },
+  "description": "Catálogo de charlas, capacitaciones y guías de Aprendeia (Emiliano Bugliolo) sobre adopción de inteligencia artificial en PyMEs y empresas familiares. Solo lectura. Contratación por WhatsApp; no se publican precios.",
+  "iconUrl": "https://www.aprendeia.com.ar/og-image.png",
+  "documentationUrl": "https://www.aprendeia.com.ar/llms.txt",
+  "websiteUrl": "https://www.aprendeia.com.ar/",
+  "endpoint": "https://www.aprendeia.com.ar/api/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://www.aprendeia.com.ar/api/mcp"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": { "required": false, "schemes": [] },
+  "tools": [
+    { "name": "listar_charlas", "description": "Lista las charlas y capacitaciones online con resumen, duración, nivel y URL." },
+    { "name": "obtener_charla", "description": "Detalle de una charla: público, qué se lleva la audiencia y agenda." },
+    { "name": "listar_guias", "description": "Guías gratuitas sobre IA en PyMEs y empresas familiares." },
+    { "name": "info_contratacion", "description": "Formatos, modalidad y enlace de WhatsApp con mensaje prellenado para pedir propuesta." }
+  ]
+}
