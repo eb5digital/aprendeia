@@ -9,6 +9,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://www.aprendeia.com.ar/">
 <link rel="alternate" type="text/plain" href="https://www.aprendeia.com.ar/llms.txt" title="LLMs.txt">
+<link rel="alternate" type="text/markdown" href="https://www.aprendeia.com.ar/index.md" title="Versión Markdown">
 <meta name="theme-color" content="#07090A">
 
 <!-- Open Graph -->
@@ -55,11 +56,11 @@
       "isPartOf": { "@id": "https://www.aprendeia.com.ar/#website" },
       "about": { "@id": "https://www.aprendeia.com.ar/#org" },
       "mainEntity": { "@id": "https://www.aprendeia.com.ar/#servicio" },
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-16",
       "inLanguage": "es-AR"
     },
     {
-      "@type": "EducationalOrganization",
+      "@type": ["Organization", "EducationalOrganization"],
       "@id": "https://www.aprendeia.com.ar/#org",
       "name": "Aprendeia",
       "alternateName": ["aprendeia.com.ar", "Aprendé IA"],
@@ -67,6 +68,9 @@
       "logo": "https://www.aprendeia.com.ar/og-image.png",
       "description": "Aprendeia es la unidad de formación de Emiliano Bugliolo: charlas y capacitaciones online sobre adopción de inteligencia artificial para dueños, directivos y equipos de PyMEs y empresas familiares de habla hispana.",
       "founder": { "@id": "https://www.aprendeia.com.ar/#emiliano" },
+      "foundingLocation": { "@type": "Place", "name": "Buenos Aires, Argentina" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR" },
+      "telephone": "+54 9 11 2553-4340",
       "areaServed": [
         { "@type": "Country", "name": "Argentina" },
         { "@type": "Country", "name": "Uruguay" },
@@ -78,11 +82,14 @@
       "knowsAbout": ["Inteligencia artificial aplicada a PyMEs", "Adopción de IA en empresas", "Empresas familiares", "Automatización de procesos", "Profesionalización de PyMEs", "Método ONDA"],
       "contactPoint": {
         "@type": "ContactPoint",
-        "contactType": "Contrataciones de charlas y capacitaciones",
-        "url": "https://wa.me/5491125534340",
+        "contactType": "sales",
+        "name": "Contrataciones de charlas y capacitaciones",
+        "telephone": "+54 9 11 2553-4340",
+        "url": "https://www.aprendeia.com.ar/contacto/",
         "availableLanguage": ["es"]
       },
-      "sameAs": ["https://www.youtube.com/@emibugliolo"]
+      "sameAs": ["https://www.emibugliolo.com/", "https://www.youtube.com/@emibugliolo", "https://www.linkedin.com/in/emilianobugliolo/"],
+      "publishingPrinciples": "https://www.aprendeia.com.ar/terminos/"
     },
     {
       "@type": "Person",
@@ -154,6 +161,7 @@
 </script>
 
 <script defer src="/assets/lead-form.js?v=2"></script>
+<script defer src="/assets/webmcp.js?v=1"></script>
 
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L7RQEJMF4K"></script>
@@ -476,15 +484,15 @@
         <p class="sub">Las 4 fases con el checklist de cada una, en PDF. Es el mismo punto de partida que se usa en las capacitaciones. Dejá tus datos y descargala al instante.</p>
       </div>
       <div>
-        <form class="lead-form" id="lead-form" novalidate>
+        <form class="lead-form" id="lead-form" novalidate toolname="solicitar_hoja_de_ruta" tooldescription="Pide la Hoja de Ruta gratuita del Método ONDA (PDF) dejando nombre, email y teléfono de la persona usuaria. Úsalo solo con datos reales y con su consentimiento.">
           <div class="field"><label for="lf-nombre">Nombre y apellido</label>
-            <input id="lf-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120"></div>
+            <input id="lf-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" toolparamdescription="Nombre y apellido de la persona"></div>
           <div class="field"><label for="lf-email">Email</label>
-            <input id="lf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
+            <input id="lf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" toolparamdescription="Email de contacto"></div>
           <div class="field"><label for="lf-tel">WhatsApp / teléfono</label>
-            <input id="lf-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+54 9 11 ..."></div>
+            <input id="lf-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+54 9 11 ..." toolparamdescription="WhatsApp o teléfono con código de país, por ejemplo +54 9 11 1234-5678"></div>
           <div class="hp" aria-hidden="true"><label for="lf-web">No completar</label><input id="lf-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
-          <p class="consent">Al enviar aceptás que Aprendeia use estos datos para enviarte el recurso y contactarte sobre charlas y capacitaciones. No los compartimos con terceros. Podés pedir la baja cuando quieras.</p>
+          <p class="consent">Al enviar aceptás que Aprendeia use estos datos para enviarte el recurso y contactarte sobre charlas y capacitaciones. No los compartimos con terceros. Podés pedir la baja cuando quieras. <a href="/privacidad/">Política de privacidad</a>.</p>
           <button class="btn" type="submit">Recibir la Hoja de Ruta →</button>
           <p class="form-msg" role="status" aria-live="polite"></p>
         </form>
@@ -545,7 +553,8 @@
 <footer>
   <div class="wrap foot">
     <p>© <span id="y">2026</span> Aprendeia · Charlas y capacitaciones online de IA · por <a href="https://www.emibugliolo.com/" target="_blank" rel="noopener">Emiliano Bugliolo</a></p>
-    <p><a href="/charlas/">Charlas</a> · <a href="/metodo-onda/">Método ONDA</a> · <a href="/guias/">Guías</a> · <a href="/speaker/">Kit de speaker</a> · <a href="/llms.txt">llms.txt</a> · Actualizado <time datetime="2026-11-25">nov 2026</time></p>
+    <p><a href="/charlas/">Charlas</a> · <a href="/metodo-onda/">Método ONDA</a> · <a href="/guias/">Guías</a> · <a href="/speaker/">Kit de speaker</a> · <a href="/llms.txt">llms.txt</a> · Actualizado <time datetime="2026-12-16">dic 2026</time></p>
+    <p><a href="/sobre/">Sobre Aprendeia</a> · <a href="/contacto/">Contacto</a> · <a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a></p>
   </div>
 </footer>
 
