@@ -43,7 +43,7 @@
       ]
     },
     {
-      "source": "/:a/",
+      "source": "/:a(charlas|guias|metodo-onda|speaker|sobre|contacto|terminos|privacidad)/",
       "headers": [
         {
           "key": "Link",
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "source": "/:a/:b/",
+      "source": "/:a(charlas|guias)/:b/",
       "headers": [
         {
           "key": "Link",
